@@ -1,9 +1,9 @@
 import express from 'express';
 import cors from 'cors';
 import Database from 'better-sqlite3';
-import { frontPageMapper, resourceMapper } from './mockData/dataMappings';
-import { IFrontpageDbData, IResourceDbData } from './interfaces/IDbData';
-import { GET_ALL_RESOURCES, GET_FRONTPAGE_DATA, GET_SPECIFIC_RESOURCE } from './mockData/queries';
+import { frontPageMapper, resourceMapper, resourcesMapper, tagsMapper } from './mockData/dataMappings';
+import { IFrontpageDbData, IResourceDbData, ITagDbData } from './interfaces/IDbData';
+import { GET_ALL_RESOURCES, GET_ALL_TAGS, GET_FRONTPAGE_DATA, GET_SPECIFIC_RESOURCE } from './mockData/queries';
 import { setupScripts } from './mockData/setupScripts';
 import { } from 'querystring';
 import { queryComposer } from './mockData/queryComposer';
@@ -22,6 +22,7 @@ const port = process.env.DEFAULT_PORT;
 const FRONTPAGE_ROUTE = process.env.FRONTPAGE_ROUTE;
 const ARTICLE_ROUTE = process.env.ARTICLE_ROUTE;
 const LISTING_ROUTE = process.env.LISTING_ROUTE;
+const TAGS_ROUTE = process.env.TAGS_ROUTE;
 
 app.get(`/${FRONTPAGE_ROUTE}`, (_req, res) => {
   const dbResourcesData = db.prepare(GET_ALL_RESOURCES).all() as IResourceDbData[];
@@ -41,16 +42,24 @@ app.get(`/${ARTICLE_ROUTE}/:id`, (req, res) => {
   res.send(resourceMapper(dbResourceData));
 });
 
+app.get(`/${TAGS_ROUTE}`, (_req, res) => {
+  const tagsDbData = db.prepare(GET_ALL_TAGS).all() as ITagDbData[];
+
+  res.type('json')
+  res.statusCode = 200;
+  res.send(tagsMapper(tagsDbData));
+})
+
 app.get(`/${LISTING_ROUTE}`, (req, res) => {
   let tagQuery = req.query.tag as String;
   //TODO: Implement sorting
   let sortQuery = req.query.sort as String;
 
-  let filteredData = queryComposer(db, tagQuery)
+  let filteredData = queryComposer(db, tagQuery) as IResourceDbData[];
 
   res.type('json');
   res.statusCode = 200;
-  res.send(filteredData);
+  res.send(resourcesMapper(filteredData));
 })
 
 app.listen(port, () => {
