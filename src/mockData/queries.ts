@@ -9,6 +9,8 @@ export const GET_SPECIFIC_RESOURCE = "SELECT * FROM resources WHERE primary_key 
 
 export const GET_RANDOM_TAG = "SELECT * from tags ORDER BY random() LIMIT 1";
 
+export const GET_ALL_TAGS = "SELECT * FROM tags";
+
 export const GET_TAG_ID = "SELECT primary_key FROM TAGS WHERE title = ?";
 
 export const CREATE_FRONTPAGE_TABLE = "CREATE TABLE IF NOT EXISTS frontpage( \
