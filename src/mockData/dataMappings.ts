@@ -1,8 +1,8 @@
-import { IFrontpageDbData } from "../interfaces/IDbData";
+import { IFrontpageDbData, ITagDbData } from "../interfaces/IDbData";
 import { IResourceDbData } from "../interfaces/IDbData";
-import { IFrontPageMapping, IResourceMapper } from "../interfaces/IMapper";
+import { IFrontPageMapper, IResourceMapper, ITagMapper } from "../interfaces/IMapper";
 
-export const frontPageMapper = (dbData: IFrontpageDbData, resources: IResourceDbData[]): IFrontPageMapping | null => {
+export const frontPageMapper = (dbData: IFrontpageDbData, resources: IResourceDbData[]): IFrontPageMapper | null => {
     return {
         "topHeader": dbData.top_header,
         "header": dbData.header,
@@ -13,10 +13,24 @@ export const frontPageMapper = (dbData: IFrontpageDbData, resources: IResourceDb
     }
 }
 
-export const resourceMapper = (dbData: IResourceDbData): IResourceMapper | null  => {
+export const resourceMapper = (dbData: IResourceDbData): IResourceMapper | null => {
     return {
         "title": dbData.title,
         "description": dbData.description,
         "footer": dbData.footer
     }
 }
+
+export const resourcesMapper = (dbData: IResourceDbData[]): IResourceMapper[] | null => dbData.map((value: IResourceDbData) => {
+    return {
+        "title": value.title,
+        "description": value.description,
+        "footer": value.footer
+    }
+})
+
+export const tagsMapper = (dbData: ITagDbData[]): ITagMapper[] | null => dbData.map((value: ITagDbData) => {
+    return {
+        title: value.title
+    }
+})
