@@ -19,7 +19,7 @@ import {
     GET_RANDOM_TAG
 } from '../mockData/queries';
 import { randomUUID } from 'node:crypto';
-import { IResourceDbData, ITagData } from '../interfaces/IDbData';
+import { IResourceDbData, ITagDbData } from '../interfaces/IDbData';
 
 export const setupScripts = async (db: Database) => {
     const NUMBER_OF_RESOURCES = 10;
@@ -66,7 +66,7 @@ export const setupScripts = async (db: Database) => {
         const ALL_RESOURCES: IResourceDbData[] = db.prepare(GET_ALL_RESOURCES).all() as IResourceDbData[];
 
         for (let resource of ALL_RESOURCES) {
-            let tag = db.prepare(GET_RANDOM_TAG).get() as ITagData;
+            let tag = db.prepare(GET_RANDOM_TAG).get() as ITagDbData;
             db.prepare(POPULATE_JUNCTION_RESOURCES_TAGS_QUERY).run(randomUUID(), resource.primary_key, tag.primary_key)
         }
 
