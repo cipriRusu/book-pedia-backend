@@ -12,6 +12,7 @@ DEFAULT_PORT=3001
 FRONTPAGE_ROUTE=frontpage
 ARTICLE_ROUTE=article
 LISTING_ROUTE=listing
+TAGS_ROUTE=tags
 ```
 
 To run locally:
