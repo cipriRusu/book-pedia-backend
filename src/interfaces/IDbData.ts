@@ -12,7 +12,7 @@ export interface IResourceDbData {
     footer: string;
 }
 
-export interface ITagData {
+export interface ITagDbData {
     primary_key: string;
     title: string;
 }
