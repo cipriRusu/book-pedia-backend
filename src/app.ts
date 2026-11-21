@@ -52,10 +52,9 @@ app.get(`/${TAGS_ROUTE}`, (_req, res) => {
 
 app.get(`/${LISTING_ROUTE}`, (req, res) => {
   let tagQuery = req.query.tag as String;
-  //TODO: Implement sorting
   let sortQuery = req.query.sort as String;
 
-  let filteredData = queryComposer(db, tagQuery) as IResourceDbData[];
+  let filteredData = queryComposer(db, tagQuery, sortQuery) as IResourceDbData[];
 
   res.type('json');
   res.statusCode = 200;
