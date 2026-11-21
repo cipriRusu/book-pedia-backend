@@ -64,7 +64,15 @@ INNER JOIN tags t ON jrt.tag_key = t.primary_key
 
 export const WHERE_STATEMENT = ` WHERE `;
 
-export const TAG_TITLE = "t.title";
+export const ORDER_STATEMENT = ` ORDER BY `;
+
+export const ASCENDING_ORDER = ` ASC `;
+
+export const DESCENDING_ORDER = ` DESC `;
+
+export const TAG_TITLE = `t.title`;
+
+export const RESOURCE_TITLE = `r.title`;
 
 export const SET_PARAMS_BY_COUNT = (parsedTags: String[]) => ` IN (${parsedTags.map((_tag) => { return '?' })})`;
 
