@@ -15,6 +15,7 @@ export const frontPageMapper = (dbData: IFrontpageDbData, resources: IResourceDb
 
 export const resourceMapper = (dbData: IResourceDbData): IResourceMapper | null => {
     return {
+        "primary_key": dbData.primary_key,
         "title": dbData.title,
         "description": dbData.description,
         "footer": dbData.footer
@@ -23,6 +24,7 @@ export const resourceMapper = (dbData: IResourceDbData): IResourceMapper | null 
 
 export const resourcesMapper = (dbData: IResourceDbData[]): IResourceMapper[] | null => dbData.map((value: IResourceDbData) => {
     return {
+        "primary_key": value.primary_key,
         "title": value.title,
         "description": value.description,
         "footer": value.footer

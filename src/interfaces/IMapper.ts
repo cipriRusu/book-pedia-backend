@@ -12,6 +12,7 @@ interface IFrontPageCard {
 }
 
 export interface IResourceMapper {
+    primary_key: string;
     title: string;
     description: string;
     footer: string;
