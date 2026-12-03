@@ -10,6 +10,7 @@ export interface IResourceDbData {
     title: string;
     description: string;
     footer: string;
+    resource_elements: string;
 }
 
 export interface ITagDbData {
