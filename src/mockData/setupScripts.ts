@@ -16,7 +16,8 @@ import {
     CREATE_JUNCTION_RESOURCES_TAGS_TABLE,
     POPULATE_JUNCTION_RESOURCES_TAGS_QUERY,
     GET_ALL_RESOURCES,
-    GET_RANDOM_TAG
+    GET_RANDOM_TAG,
+    EXPAND_RESOURCES_TABLE
 } from '../mockData/queries';
 import { randomUUID } from 'node:crypto';
 import { IResourceDbData, ITagDbData } from '../interfaces/IDbData';
@@ -71,6 +72,13 @@ export const setupScripts = async (db: Database) => {
         }
 
         config.versioning.version = '0.0.3';
+        await writeFile(`./config.ini`, stringify(config), { encoding: 'utf-8' });
+    }
+
+    if(config.versioning && config.versioning.version === '0.0.3') {
+        db.exec(EXPAND_RESOURCES_TABLE);
+
+        config.versioning.version = '0.0.4';
         await writeFile(`./config.ini`, stringify(config), { encoding: 'utf-8' });
     }
 }
