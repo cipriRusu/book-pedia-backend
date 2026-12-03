@@ -62,6 +62,8 @@ INNER JOIN junction_resources_tags jrt ON r.primary_key = jrt.resource_key
 INNER JOIN tags t ON jrt.tag_key = t.primary_key
 `;
 
+export const EXPAND_RESOURCES_TABLE = `ALTER TABLE resources ADD COLUMN resource_elements`;
+
 export const WHERE_STATEMENT = ` WHERE `;
 
 export const ORDER_STATEMENT = ` ORDER BY `;
