@@ -18,7 +18,8 @@ export const resourceMapper = (dbData: IResourceDbData): IResourceMapper | null 
         "primary_key": dbData.primary_key,
         "title": dbData.title,
         "description": dbData.description,
-        "footer": dbData.footer
+        "footer": dbData.footer,
+        "resource_elements": dbData.resource_elements
     }
 }
 
