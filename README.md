@@ -5,7 +5,7 @@ It will be connected to the platform itself and the Admin dashboard, the CMS tha
 
 This project is required by the [Frontend](https://github.com/cipriRusu/book-pedia-frontend) to work properly.
 
-It requires a valid .env file with the following values
+It requires a valid .env file with the following values (working towards providing the values through process instead)
 
 ```env
 DEFAULT_PORT=3001
