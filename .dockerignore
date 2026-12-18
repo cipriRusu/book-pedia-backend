@@ -1,0 +1,7 @@
+dist
+node_modules
+.env
+pedia.db
+config.ini
+.gitignore
+*.md
