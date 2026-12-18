@@ -55,6 +55,7 @@ A faker populated "tags" data source
 A junction table which allows **many to many** relationships between tags and resources. This will further allow the API to filter resource by specific tags.
 
 V - 0.0.3: This version (Properly TAGGED) includes a configured Dockerfile that sets up an internal database and provides a working API.
+
 ---
 
 ## Observations/thoughts
