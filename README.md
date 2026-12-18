@@ -30,7 +30,7 @@ npm run exec
 
 - [x] Set up the project
 - [x] Add mock data
-- [ ] Add permanent versioning/Refactor
+- [x] Add permanent versioning/Refactor
 - [ ] Add script running gate
 - [ ] Write tests
 - [x] Replace mock data with SQLite
@@ -38,6 +38,9 @@ npm run exec
 - [ ] CREATE POST resources to edit/update/delete data
 - [ ] Authentication/authorization
 - [ ] Infrastructure
+- [ ] Dockerization
+- [ ] Tagging and proper versioning
+- [ ] Extraction of database in isolated service
 
 ## General data description / architecture
 
@@ -55,7 +58,6 @@ A junction table which allows **many to many** relationships between tags and re
 
 ## Observations/thoughts
 
-Given that the project is a simple portfolio application, it's not planned to go into production so it doesn't get any updates/security
-patches or deep bugfixes. It's a personal take on how I would handle some developement challenges and nothing more, aimed at practicing and experimenting, so it will go through radical changes or some implementations might change radically in the future, depending on the situation
+Given that the project is a simple portfolio application, it's constant work in progress. It's a personal take on how I would handle some developement challenges aimed at practicing and experimenting, so it will go through radical changes or some implementations might change radically in the future, depending on the situation.
 
 Most of the code has been written either by hand or scaffolded using local models like Qwen2.5 Coder 7B Instruct
