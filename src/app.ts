@@ -61,6 +61,6 @@ app.get(`/${LISTING_ROUTE}`, (req, res) => {
   res.send(resourcesMapper(filteredData));
 })
 
-app.listen(port, () => {
+app.listen(port, '0.0.0.0', () => {
   return console.log(`Express is listening at http://localhost:${port}`);
 });
